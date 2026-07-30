@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}HealthAI — Prediction History{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>📋 Your Prediction History</h1>
+    <p>Review your past symptom analyses and disease predictions.</p>
+</section>
+
+<div class="glass-card">
+    {% if predictions and predictions|length > 0 %}
+        <div class="history-stats">
+            <div class="stat-pill">
+                <span class="stat-number">{{ predictions|length }}</span>
+                <span class="stat-label">Total Predictions</span>
+            </div>
+        </div>
+
+        <div class="history-list">
+            {% for pred in predictions %}
+            <div class="history-item glass-card" style="animation-delay: {{ loop.index0 * 0.05 }}s">
+                <div class="history-header">
+                    <div class="history-disease">
+                        <span class="history-rank">#{{ loop.index }}</span>
+                        <span class="history-disease-name">{{ pred.predicted_disease }}</span>
+                    </div>
+                    <div class="history-meta">
+                        <span class="history-confidence">{{ "%.1f"|format(pred.confidence) }}%</span>
+                        <span class="history-date">{{ pred.timestamp[:10] }}</span>
+                    </div>
+                </div>
+                <div class="history-symptoms">
+                    <span class="history-label">Symptoms:</span>
+                    {% for s in pred.symptoms.split(', ') %}
+                        <span class="chip chip-small">{{ s.replace('_', ' ').title() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="empty-icon">🔍</div>
+            <h3>No Predictions Yet</h3>
+            <p>Start by checking your symptoms on the <a href="/">Symptom Checker</a> page.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}HealthAI — Login{% endblock %}
+
+{% block content %}
+<div class="auth-wrapper">
+    <div class="auth-card glass-card">
+        <!-- Logo & Header -->
+        <div class="auth-header">
+            <div class="auth-logo">🏥</div>
+            <h1>Welcome Back</h1>
+            <p>Sign in to access the AI Health Diagnosis Assistant</p>
+        </div>
+
+        <!-- Login Form -->
+        <form method="POST" action="/login" class="auth-form" id="login-form">
+            <div class="form-group">
+                <label for="email">📧 Email Address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">🔒 Password</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required autocomplete="current-password">
+                    <button type="button" class="toggle-password" onclick="togglePasswordVisibility('password', this)">👁️</button>
+                </div>
+            </div>
+
+            <button type="submit" class="auth-submit-btn" id="login-btn">
+                <span class="btn-text">🔐 Sign In</span>
+                <span class="spinner"></span>
+            </button>
+        </form>
+
+        <!-- Register Link -->
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="/register">Create one here →</a></p>
+        </div>
+
+        <!-- Divider -->
+        <div class="auth-divider">
+            <span>Healthcare Features</span>
+        </div>
+
+        <!-- Feature highlights -->
+        <div class="auth-features">
+            <div class="auth-feature">
+                <span class="feature-icon">🧠</span>
+                <span>AI Disease Prediction</span>
+            </div>
+            <div class="auth-feature">
+                <span class="feature-icon">🎤</span>
+                <span>Voice Input (EN + हिंदी)</span>
+            </div>
+            <div class="auth-feature">
+                <span class="feature-icon">💉</span>
+                <span>Vaccination Schedules</span>
+            </div>
+            <div class="auth-feature">
+                <span class="feature-icon">🏛️</span>
+                <span>Govt Health Schemes</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+function togglePasswordVisibility(inputId, btn) {
+    const input = document.getElementById(inputId);
+    if (input.type === 'password') {
+        input.type = 'text';
+        btn.textContent = '🙈';
+    } else {
+        input.type = 'password';
+        btn.textContent = '👁️';
+    }
+}
+
+document.getElementById('login-form').addEventListener('submit', function() {
+    const btn = document.getElementById('login-btn');
+    btn.classList.add('loading');
+    btn.disabled = true;
+});
+</script>
+{% endblock %}

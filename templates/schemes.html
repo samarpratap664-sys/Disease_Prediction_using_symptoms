@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}HealthAI — Government Healthcare Schemes{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>🏛️ Government Healthcare Schemes</h1>
+    <p>Major central and state government healthcare programs providing affordable and accessible healthcare to all citizens of India.</p>
+</section>
+
+<div class="schemes-grid">
+    <!-- Ayushman Bharat PMJAY -->
+    <div class="scheme-card">
+        <span class="badge central">Central Government</span>
+        <h3>🏥 Ayushman Bharat — PMJAY</h3>
+        <p>Pradhan Mantri Jan Arogya Yojana provides health insurance coverage of ₹5 lakh per family per year for secondary and tertiary hospitalization. Covers over 1,500 medical procedures including surgeries, medical treatments, and diagnostics.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> Bottom 40% of the population as per SECC 2011 data (~50 crore beneficiaries)</p>
+    </div>
+
+    <!-- Ayushman Bharat HWC -->
+    <div class="scheme-card">
+        <span class="badge phc">PHC / HWC</span>
+        <h3>🏠 Ayushman Bharat — Health & Wellness Centres</h3>
+        <p>Upgrades existing Sub-Centres and PHCs into Health & Wellness Centres (HWCs) providing comprehensive primary healthcare. Services include maternal/child health, non-communicable diseases screening, free essential drugs and diagnostics.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> All citizens — universal access at no cost</p>
+    </div>
+
+    <!-- National Health Mission -->
+    <div class="scheme-card">
+        <span class="badge central">Central Government</span>
+        <h3>⚕️ National Health Mission (NHM)</h3>
+        <p>Umbrella program covering both rural (NRHM) and urban (NUHM) health initiatives. Provides free drugs, diagnostics, and essential healthcare through a network of ASHAs, ANMs, and public health facilities.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> All citizens, with focus on underserved and rural areas</p>
+    </div>
+
+    <!-- Janani Suraksha Yojana -->
+    <div class="scheme-card">
+        <span class="badge central">Central Government</span>
+        <h3>🤰 Janani Suraksha Yojana (JSY)</h3>
+        <p>Cash assistance for institutional delivery to reduce maternal and neonatal mortality. Provides ₹600-₹1,400 for rural deliveries and ₹600 for urban deliveries at government or accredited private facilities.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> BPL pregnant women, all SC/ST women, aged 19+</p>
+    </div>
+
+    <!-- Janani Shishu Suraksha -->
+    <div class="scheme-card">
+        <span class="badge central">Central Government</span>
+        <h3>👶 Janani Shishu Suraksha Karyakram (JSSK)</h3>
+        <p>Entitles all pregnant women and sick newborns (up to 30 days) to free delivery, C-section, treatment, drugs, diagnostics, diet, and free transport between home and health facility.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> All pregnant women delivering in public health institutions</p>
+    </div>
+
+    <!-- Rashtriya Swasthya Bima -->
+    <div class="scheme-card">
+        <span class="badge central">Central Government</span>
+        <h3>💳 Rashtriya Swasthya Bima Yojana (RSBY)</h3>
+        <p>Health insurance scheme for BPL families providing hospitalization coverage of ₹30,000 per family per year. Now largely subsumed into PM-JAY but still operational in some states.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> BPL families, domestic workers, MGNREGA workers</p>
+    </div>
+
+    <!-- PHC Services -->
+    <div class="scheme-card">
+        <span class="badge phc">PHC Services</span>
+        <h3>🏥 Primary Health Centre (PHC) Services</h3>
+        <p>PHCs serve as the first point of contact for healthcare in rural areas, covering a population of 20,000-30,000. Services include outpatient care, immunization, antenatal/postnatal care, family planning, and basic lab diagnostics.</p>
+        <p class="eligibility">📍 <strong>Coverage:</strong> ~30,000 PHCs across India serving rural populations</p>
+    </div>
+
+    <!-- CHC Services -->
+    <div class="scheme-card">
+        <span class="badge phc">CHC Services</span>
+        <h3>🏨 Community Health Centre (CHC) Services</h3>
+        <p>CHCs provide referral healthcare for 4 PHCs, covering ~1 lakh population. Equipped with 30 beds, OT, laboratory, and specialists in Medicine, Surgery, OB-GYN, and Pediatrics. Provides 24/7 emergency services.</p>
+        <p class="eligibility">📍 <strong>Coverage:</strong> ~6,000 CHCs across India at block level</p>
+    </div>
+
+    <!-- Mission Indradhanush -->
+    <div class="scheme-card">
+        <span class="badge central">Central Government</span>
+        <h3>🌈 Mission Indradhanush</h3>
+        <p>Intensified immunization drive to achieve full immunization coverage for all children under 2 years and pregnant women. Targets children who are unvaccinated or partially vaccinated in identified high-risk areas.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> All children under 2 years and pregnant women</p>
+    </div>
+
+    <!-- Pradhan Mantri Surakshit Matritva -->
+    <div class="scheme-card">
+        <span class="badge central">Central Government</span>
+        <h3>🩺 PM Surakshit Matritva Abhiyan</h3>
+        <p>Free antenatal check-ups on the 9th of every month for pregnant women at government facilities. OB-GYN specialists provide quality care including ultrasound, blood pressure monitoring, and high-risk pregnancy identification.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> All pregnant women (2nd/3rd trimester)</p>
+    </div>
+
+    <!-- ABHA -->
+    <div class="scheme-card">
+        <span class="badge state">Digital Health</span>
+        <h3>📱 Ayushman Bharat Digital Mission (ABDM)</h3>
+        <p>Creates a digital health ecosystem with unique ABHA (Ayushman Bharat Health Account) numbers for every citizen. Enables digital health records, e-prescriptions, and telemedicine consultations.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> All Indian citizens — create free ABHA ID</p>
+    </div>
+
+    <!-- eSanjeevani -->
+    <div class="scheme-card">
+        <span class="badge state">Digital Health</span>
+        <h3>💻 eSanjeevani Telemedicine</h3>
+        <p>National telemedicine service enabling free doctor consultations from home. Available as doctor-to-doctor (eSanjeevani) and patient-to-doctor (eSanjeevani OPD) platforms across 1.5 lakh+ HWCs.</p>
+        <p class="eligibility">👥 <strong>Eligibility:</strong> All citizens — free teleconsultation via app or web</p>
+    </div>
+</div>
+
+<div class="disclaimer mt-3">
+    <span class="icon">ℹ️</span>
+    <span>For the latest eligibility criteria and scheme details, please visit the official government portals or contact your nearest PHC/CHC.</span>
+</div>
+{% endblock %}

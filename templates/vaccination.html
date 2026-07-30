@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}HealthAI — Vaccination Schedules{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>💉 Vaccination Schedules</h1>
+    <p>Standard immunization schedules recommended by National health guidelines for different age groups.</p>
+</section>
+
+<div class="glass-card">
+    <!-- Tabs -->
+    <div class="tabs">
+        <button class="tab-btn active" data-tab="children" onclick="switchTab('children')">👶 Children (0-16 yrs)</button>
+        <button class="tab-btn" data-tab="pregnant" onclick="switchTab('pregnant')">🤰 Pregnant Women</button>
+        <button class="tab-btn" data-tab="elderly" onclick="switchTab('elderly')">👴 Elderly (60+ yrs)</button>
+    </div>
+
+    <!-- Children Tab -->
+    <div class="tab-content active" id="children">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Age</th>
+                    <th>Vaccine</th>
+                    <th>Disease</th>
+                    <th>Dose</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>At Birth</td><td>BCG</td><td>Tuberculosis</td><td>Single dose</td></tr>
+                <tr><td>At Birth</td><td>OPV-0</td><td>Poliomyelitis</td><td>Zero dose</td></tr>
+                <tr><td>At Birth</td><td>Hepatitis B (Birth)</td><td>Hepatitis B</td><td>Birth dose</td></tr>
+                <tr><td>6 Weeks</td><td>OPV-1 + IPV-1</td><td>Poliomyelitis</td><td>1st dose</td></tr>
+                <tr><td>6 Weeks</td><td>Pentavalent-1</td><td>Diphtheria, Pertussis, Tetanus, Hep B, Hib</td><td>1st dose</td></tr>
+                <tr><td>6 Weeks</td><td>Rotavirus-1</td><td>Rotavirus diarrhea</td><td>1st dose</td></tr>
+                <tr><td>6 Weeks</td><td>PCV-1</td><td>Pneumococcal disease</td><td>1st dose</td></tr>
+                <tr><td>10 Weeks</td><td>OPV-2 + IPV-2</td><td>Poliomyelitis</td><td>2nd dose</td></tr>
+                <tr><td>10 Weeks</td><td>Pentavalent-2</td><td>DPT, Hep B, Hib</td><td>2nd dose</td></tr>
+                <tr><td>10 Weeks</td><td>Rotavirus-2</td><td>Rotavirus diarrhea</td><td>2nd dose</td></tr>
+                <tr><td>14 Weeks</td><td>OPV-3 + IPV-3</td><td>Poliomyelitis</td><td>3rd dose</td></tr>
+                <tr><td>14 Weeks</td><td>Pentavalent-3</td><td>DPT, Hep B, Hib</td><td>3rd dose</td></tr>
+                <tr><td>14 Weeks</td><td>Rotavirus-3</td><td>Rotavirus diarrhea</td><td>3rd dose</td></tr>
+                <tr><td>14 Weeks</td><td>PCV-2 (Booster)</td><td>Pneumococcal disease</td><td>Booster</td></tr>
+                <tr><td>9 Months</td><td>MR-1 (Measles-Rubella)</td><td>Measles, Rubella</td><td>1st dose</td></tr>
+                <tr><td>9 Months</td><td>JE-1</td><td>Japanese Encephalitis</td><td>1st dose</td></tr>
+                <tr><td>9 Months</td><td>PCV (Booster)</td><td>Pneumococcal disease</td><td>Booster</td></tr>
+                <tr><td>16-24 Months</td><td>MR-2</td><td>Measles, Rubella</td><td>2nd dose</td></tr>
+                <tr><td>16-24 Months</td><td>DPT Booster-1</td><td>Diphtheria, Pertussis, Tetanus</td><td>1st booster</td></tr>
+                <tr><td>16-24 Months</td><td>OPV Booster</td><td>Poliomyelitis</td><td>Booster</td></tr>
+                <tr><td>16-24 Months</td><td>JE-2</td><td>Japanese Encephalitis</td><td>2nd dose</td></tr>
+                <tr><td>5-6 Years</td><td>DPT Booster-2</td><td>Diphtheria, Pertussis, Tetanus</td><td>2nd booster</td></tr>
+                <tr><td>10 Years</td><td>Td (Tetanus + low-dose Diphtheria)</td><td>Tetanus, Diphtheria</td><td>Single dose</td></tr>
+                <tr><td>16 Years</td><td>Td (Tetanus + low-dose Diphtheria)</td><td>Tetanus, Diphtheria</td><td>Single dose</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pregnant Women Tab -->
+    <div class="tab-content" id="pregnant">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Timing</th>
+                    <th>Vaccine</th>
+                    <th>Disease</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Early Pregnancy (1st visit)</td><td>TT-1 / Td-1</td><td>Tetanus</td><td>First dose if not previously vaccinated</td></tr>
+                <tr><td>4 weeks after TT-1</td><td>TT-2 / Td-2</td><td>Tetanus</td><td>Second dose; provides 3 years of protection</td></tr>
+                <tr><td>If previously vaccinated</td><td>TT Booster</td><td>Tetanus</td><td>Booster if last dose was &gt;3 years ago</td></tr>
+                <tr><td>27–36 weeks gestation</td><td>Tdap</td><td>Tetanus, Diphtheria, Pertussis</td><td>Protects newborn from whooping cough</td></tr>
+                <tr><td>Before monsoon season</td><td>Influenza (Inactivated)</td><td>Influenza</td><td>Recommended during any trimester</td></tr>
+                <tr><td>During COVID-19 schedule</td><td>COVID-19 Vaccine</td><td>COVID-19</td><td>mRNA or inactivated vaccines as per guidelines</td></tr>
+            </tbody>
+        </table>
+        <div class="info-message mt-2" style="margin-top: 1.5rem;">
+            ℹ️ <strong>Note:</strong> Live vaccines (MMR, Varicella, etc.) are <strong>contraindicated</strong> during pregnancy. Consult your OB-GYN for personalized advice.
+        </div>
+    </div>
+
+    <!-- Elderly Tab -->
+    <div class="tab-content" id="elderly">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>Vaccine</th>
+                    <th>Disease</th>
+                    <th>Schedule</th>
+                    <th>Notes</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Influenza (Inactivated)</td><td>Influenza</td><td>Annually (before flu season)</td><td>High-dose formulation recommended for 65+</td></tr>
+                <tr><td>Pneumococcal (PCV15 / PCV20)</td><td>Pneumonia, Meningitis</td><td>Single dose or series</td><td>PCV20 single dose; or PCV15 + PPSV23</td></tr>
+                <tr><td>PPSV23 (Pneumococcal Polysaccharide)</td><td>Pneumococcal disease</td><td>1-2 doses</td><td>If PCV15 given first, follow with PPSV23 after 1 year</td></tr>
+                <tr><td>Td / Tdap</td><td>Tetanus, Diphtheria, Pertussis</td><td>Tdap once, then Td every 10 years</td><td>Especially if in contact with infants</td></tr>
+                <tr><td>Zoster (Shingrix)</td><td>Herpes Zoster (Shingles)</td><td>2 doses, 2-6 months apart</td><td>Recommended for adults 50+ regardless of prior shingles</td></tr>
+                <tr><td>Hepatitis B</td><td>Hepatitis B</td><td>3-dose series</td><td>If not previously vaccinated; risk-based</td></tr>
+                <tr><td>COVID-19 Vaccine</td><td>COVID-19</td><td>Primary series + boosters</td><td>Follow current national guidelines for boosters</td></tr>
+            </tbody>
+        </table>
+        <div class="info-message mt-2" style="margin-top: 1.5rem;">
+            ℹ️ <strong>Note:</strong> Elderly individuals with chronic conditions (diabetes, heart disease, COPD) may need additional vaccines. Always consult your physician.
+        </div>
+    </div>
+</div>
+{% endblock %}

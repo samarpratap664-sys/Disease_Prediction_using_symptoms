@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}HealthAI — AI Symptom Checker{% endblock %}
+
+{% block content %}
+<!-- Hero -->
+<section class="hero">
+    <h1>AI-Powered Health Diagnosis Assistant</h1>
+    <p>Select your symptoms via text or voice — our ML engine will analyze and predict possible conditions with precautions.</p>
+</section>
+
+<!-- Disclaimer -->
+<div class="disclaimer">
+    <span class="icon">⚠️</span>
+    <span>This is <strong>not</strong> a substitute for professional medical advice. Do not use in emergencies. Always consult a qualified doctor.</span>
+</div>
+
+<!-- Symptom Checker -->
+<section class="symptom-section">
+    <!-- Search & Voice Input -->
+    <div class="glass-card">
+        <div class="card-header">
+            <div class="icon">🔍</div>
+            <h2>Enter Your Symptoms</h2>
+        </div>
+
+        <div class="search-container">
+            <span class="search-icon">🔎</span>
+            <input
+                type="text"
+                id="symptom-search"
+                class="search-input"
+                placeholder="Type a symptom (e.g. fever, headache, cough)..."
+                autocomplete="off"
+            >
+            <div class="autocomplete-list" id="autocomplete-list"></div>
+        </div>
+
+        <!-- Selected Symptoms -->
+        <div class="mt-2">
+            <label style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; display: block;">
+                Selected Symptoms:
+            </label>
+            <div class="chip-container" id="chip-container">
+                <span style="color: var(--text-muted); font-size: 0.85rem;">No symptoms selected yet</span>
+            </div>
+        </div>
+
+        <!-- Voice info message -->
+        <div id="voice-info" class="info-message mt-2 hidden"></div>
+
+        <!-- Language Toggle -->
+        <div class="controls-row mt-2" style="margin-bottom: 0.5rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="font-size: 0.85rem; color: var(--text-muted);">🌐 Voice Language:</span>
+                <div style="display: flex; gap: 0.25rem; background: var(--bg-secondary); border-radius: var(--radius-full); padding: 3px; border: 1px solid var(--border-glass);">
+                    <button class="lang-btn active" data-lang="en-IN" onclick="setVoiceLanguage('en-IN')"
+                        style="padding: 0.35rem 0.9rem; border: none; border-radius: var(--radius-full); font-family: var(--font); font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; background: var(--gradient-accent); color: white;">
+                        EN English
+                    </button>
+                    <button class="lang-btn" data-lang="hi-IN" onclick="setVoiceLanguage('hi-IN')"
+                        style="padding: 0.35rem 0.9rem; border: none; border-radius: var(--radius-full); font-family: var(--font); font-size: 0.8rem; cursor: pointer; transition: all 0.3s ease; background: transparent; color: var(--text-secondary);">
+                        हि हिंदी
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls-row mt-2">
+            <button class="voice-btn" id="voice-btn" onclick="toggleVoice()">
+                🎤 Voice Input
+            </button>
+            <button class="predict-btn" id="predict-btn" onclick="predict()" disabled>
+                <span class="btn-text">🧠 Analyze Symptoms</span>
+                <span class="spinner"></span>
+            </button>
+            <button class="clear-btn" onclick="clearAllSymptoms()">
+                ✕ Clear All
+            </button>
+        </div>
+    </div>
+
+    <!-- Results -->
+    <section id="results-section" class="results-section">
+        <div class="glass-card">
+            <div class="card-header">
+                <div class="icon">📊</div>
+                <h2>Prediction Results</h2>
+            </div>
+            <div id="results-container"></div>
+        </div>
+    </section>
+</section>
+{% endblock %}
