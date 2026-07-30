@@ -102,7 +102,6 @@ AI-Disease-Prediction-System
 ├── models/
 ├── static/
 ├── templates/
-├── screenshots/
 │
 └── processed_binary_symptoms_final.csv
 ```
@@ -180,32 +179,6 @@ The project uses a processed disease-symptom dataset containing:
 - Workout recommendations
 
 The dataset is preprocessed before training the machine learning models.
-
----
-
-# 📷 Screenshots
-
-## Home Page
-
-```
-screenshots/home.png
-```
-
----
-
-## Symptom Selection
-
-```
-screenshots/prediction.png
-```
-
----
-
-## Prediction Result
-
-```
-screenshots/result.png
-```
 
 ---
 
