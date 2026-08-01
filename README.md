@@ -113,7 +113,7 @@ AI-Disease-Prediction-System
 ## Clone Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/AI-Disease-Prediction-System.git
+git clone https://github.com/samarpratap664-sys/AI-Disease-Prediction-System.git
 
 cd AI-Disease-Prediction-System
 ```
